@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISTRIUVA | Importación · Representación · Bebidas y Alimentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-light: #162d54;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e6b8;
+    --cream: #faf6ef;
+    --white: #ffffff;
+    --text-dark: #0d1f3c;
+    --text-mid: #4a5568;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Montserrat’, sans-serif;
+background: var(–navy);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* Background texture */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+radial-gradient(ellipse at 50% 50%, rgba(22,45,84,0.5) 0%, transparent 70%);
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+position: relative;
+z-index: 1;
+max-width: 480px;
+margin: 0 auto;
+padding: 40px 20px 60px;
+}
+
+/* ── HEADER ── */
+.header {
+text-align: center;
+margin-bottom: 36px;
+animation: fadeDown 0.8s ease both;
+}
+
+.logo-wrap {
+width: 110px;
+height: 110px;
+margin: 0 auto 20px;
+border-radius: 50%;
+background: var(–white);
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 0 0 3px var(–gold), 0 0 0 6px rgba(201,168,76,0.15), 0 20px 40px rgba(0,0,0,0.4);
+overflow: hidden;
+}
+
+.logo-wrap img {
+width: 90px;
+height: 90px;
+object-fit: contain;
+}
+
+.brand-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.2rem;
+font-weight: 700;
+color: var(–white);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.brand-sub {
+font-size: 0.6rem;
+font-weight: 500;
+color: var(–gold);
+letter-spacing: 0.25em;
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+
+.divider {
+width: 60px;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+margin: 0 auto 14px;
+}
+
+.bio {
+font-size: 0.75rem;
+color: rgba(255,255,255,0.65);
+letter-spacing: 0.04em;
+line-height: 1.7;
+font-weight: 300;
+}
+
+/* ── BUTTONS ── */
+.btn-group {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-bottom: 28px;
+}
+
+.btn {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 16px 22px;
+border-radius: 6px;
+text-decoration: none;
+font-size: 0.78rem;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+animation: fadeUp 0.6s ease both;
+}
+
+.btn::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 60%);
+pointer-events: none;
+}
+
+.btn-icon {
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+
+.btn-label { flex: 1; text-align: center; }
+.btn-arrow { font-size: 0.85rem; opacity: 0.6; }
+
+/* WhatsApp */
+.btn-wa {
+background: linear-gradient(135deg, #1a8a4a 0%, #25a85a 100%);
+color: var(–white);
+box-shadow: 0 4px 20px rgba(37,168,90,0.3);
+animation-delay: 0.1s;
+}
+.btn-wa:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 30px rgba(37,168,90,0.45);
+}
+
+/* Catálogo */
+.btn-catalog {
+background: linear-gradient(135deg, var(–gold) 0%, var(–gold-light) 100%);
+color: var(–navy);
+box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+animation-delay: 0.2s;
+}
+.btn-catalog:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+}
+
+/* Web */
+.btn-web {
+background: rgba(255,255,255,0.06);
+color: var(–white);
+border: 1px solid rgba(201,168,76,0.35);
+box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+animation-delay: 0.3s;
+}
+.btn-web:hover {
+background: rgba(201,168,76,0.1);
+border-color: var(–gold);
+transform: translateY(-2px);
+}
+
+/* Instagram */
+.btn-ig {
+background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+color: var(–white);
+box-shadow: 0 4px 20px rgba(131,58,180,0.3);
+animation-delay: 0.4s;
+}
+.btn-ig:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 30px rgba(131,58,180,0.45);
+}
+
+/* ── CATEGORIES ── */
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 0.7rem;
+font-weight: 600;
+color: var(–gold);
+letter-spacing: 0.3em;
+text-transform: uppercase;
+text-align: center;
+margin-bottom: 16px;
+animation: fadeUp 0.6s 0.5s ease both;
+}
+
+.categories {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 32px;
+animation: fadeUp 0.6s 0.55s ease both;
+}
+
+.cat-card {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 8px;
+padding: 18px 14px;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s ease;
+text-decoration: none;
+display: block;
+}
+
+.cat-card:hover {
+background: rgba(201,168,76,0.08);
+border-color: rgba(201,168,76,0.5);
+transform: translateY(-3px);
+box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.cat-emoji { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+
+.cat-name {
+font-size: 0.65rem;
+font-weight: 600;
+color: var(–white);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+display: block;
+margin-bottom: 3px;
+}
+
+.cat-count {
+font-size: 0.58rem;
+color: var(–gold);
+letter-spacing: 0.08em;
+}
+
+/* ── BRANDS ── */
+.brands-section {
+animation: fadeUp 0.6s 0.6s ease both;
+margin-bottom: 32px;
+}
+
+.brands-scroll {
+display: flex;
+gap: 10px;
+overflow-x: auto;
+padding-bottom: 6px;
+scrollbar-width: none;
+}
+.brands-scroll::-webkit-scrollbar { display: none; }
+
+.brand-chip {
+flex-shrink: 0;
+padding: 7px 16px;
+border-radius: 30px;
+border: 1px solid rgba(201,168,76,0.3);
+font-size: 0.62rem;
+font-weight: 600;
+color: rgba(255,255,255,0.75);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+background: rgba(255,255,255,0.03);
+white-space: nowrap;
+transition: all 0.25s;
+cursor: default;
+}
+
+.brand-chip:hover {
+border-color: var(–gold);
+color: var(–gold);
+background: rgba(201,168,76,0.07);
+}
+
+/* ── CONTACT BAR ── */
+.contact-bar {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.18);
+border-radius: 8px;
+padding: 18px 20px;
+text-align: center;
+margin-bottom: 24px;
+animation: fadeUp 0.6s 0.7s ease both;
+}
+
+.contact-bar p {
+font-size: 0.65rem;
+color: rgba(255,255,255,0.5);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.contact-bar a {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.15rem;
+font-weight: 600;
+color: var(–gold);
+text-decoration: none;
+letter-spacing: 0.06em;
+}
+
+.contact-bar a:hover { color: var(–gold-light); }
+
+/* ── FOOTER ── */
+.footer {
+text-align: center;
+animation: fadeUp 0.6s 0.8s ease both;
+}
+
+.footer p {
+font-size: 0.58rem;
+color: rgba(255,255,255,0.25);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+line-height: 1.8;
+}
+
+.gold-dot {
+color: var(–gold);
+opacity: 0.6;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-20px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gold shimmer on logo ring */
+.logo-wrap {
+animation: shimmer 4s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+from { box-shadow: 0 0 0 3px var(–gold), 0 0 0 6px rgba(201,168,76,0.15), 0 20px 40px rgba(0,0,0,0.4); }
+to   { box-shadow: 0 0 0 3px var(–gold-light), 0 0 0 8px rgba(201,168,76,0.25), 0 20px 50px rgba(0,0,0,0.5); }
+}
+
+/* ── MODAL (Catálogo) ── */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(10,18,35,0.92);
+z-index: 100;
+backdrop-filter: blur(8px);
+align-items: flex-end;
+justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+background: var(–navy-light);
+border: 1px solid rgba(201,168,76,0.3);
+border-radius: 16px 16px 0 0;
+padding: 28px 20px 40px;
+width: 100%;
+max-width: 480px;
+animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+from { transform: translateY(100%); }
+to   { transform: translateY(0); }
+}
+
+.modal-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 20px;
+}
+
+.modal-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.3rem;
+font-weight: 700;
+color: var(–white);
+letter-spacing: 0.05em;
+}
+
+.modal-close {
+background: rgba(255,255,255,0.08);
+border: none;
+color: var(–white);
+width: 32px;
+height: 32px;
+border-radius: 50%;
+font-size: 1rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(201,168,76,0.25); }
+
+.modal-cats {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 20px;
+}
+
+.modal-cat-btn {
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(201,168,76,0.25);
+border-radius: 8px;
+padding: 14px 10px;
+text-align: center;
+cursor: pointer;
+transition: all 0.25s;
+}
+.modal-cat-btn:hover {
+background: rgba(201,168,76,0.1);
+border-color: var(–gold);
+}
+.modal-cat-btn .mc-emoji { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+.modal-cat-btn .mc-name {
+font-size: 0.62rem;
+font-weight: 600;
+color: var(–white);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+
+.modal-pdf-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+width: 100%;
+padding: 15px;
+background: linear-gradient(135deg, var(–gold) 0%, var(–gold-light) 100%);
+color: var(–navy);
+border: none;
+border-radius: 8px;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.25s;
+}
+.modal-pdf-btn:hover {
+transform: translateY(-1px);
+box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+    <div class="logo-wrap">
+      <img src="IMG_2929.jpeg" alt="DISTRIUVA Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Cormorant Garamond,serif;font-size:2rem;font-weight:700;color:#0d1f3c;\'>DU</span>'">
+    </div>
+    <div class="brand-name">Distriuva</div>
+    <div class="brand-sub">Importación · Representación · Bebidas y Alimentos</div>
+    <div class="divider"></div>
+    <p class="bio">Distribuidores oficiales de vinos italianos, cervezas alemanas premium<br>y alimentos gourmet en República Dominicana 🇩🇴</p>
+  </div>
+
+  <!-- BUTTONS -->
+
+  <div class="btn-group">
+
+```
+<a href="https://wa.me/18296764242?text=Hola%20DISTRIUVA%2C%20me%20interesa%20conocer%20sus%20productos%20%F0%9F%8D%B7" 
+   target="_blank" class="btn btn-wa">
+  <span class="btn-icon">💬</span>
+  <span class="btn-label">Contactar por WhatsApp</span>
+  <span class="btn-arrow">↗</span>
+</a>
+
+<a href="#" onclick="openModal(); return false;" class="btn btn-catalog">
+  <span class="btn-icon">📖</span>
+  <span class="btn-label">Ver Catálogo de Productos</span>
+  <span class="btn-arrow">↗</span>
+</a>
+
+<a href="https://www.mivino.club" target="_blank" class="btn btn-web">
+  <span class="btn-icon">🌐</span>
+  <span class="btn-label">Visitar Sitio Web</span>
+  <span class="btn-arrow">↗</span>
+</a>
+
+<a href="https://www.instagram.com/DISTRIUVA.DO" target="_blank" class="btn btn-ig">
+  <span class="btn-icon">📸</span>
+  <span class="btn-label">Seguirnos en Instagram</span>
+  <span class="btn-arrow">↗</span>
+</a>
+```
+
+  </div>
+
+  <!-- CATEGORIES -->
+
+  <div class="section-title">Nuestras Categorías</div>
+  <div class="categories">
+    <a href="#" onclick="openModal(); return false;" class="cat-card">
+      <span class="cat-emoji">🍷</span>
+      <span class="cat-name">Vinos</span>
+      <span class="cat-count">Casa Lunardi · Castelforte · Ceccato</span>
+    </a>
+    <a href="#" onclick="openModal(); return false;" class="cat-card">
+      <span class="cat-emoji">🥂</span>
+      <span class="cat-name">Espumosos</span>
+      <span class="cat-count">Riondo · Casa Burti · Trentacoste</span>
+    </a>
+    <a href="#" onclick="openModal(); return false;" class="cat-card">
+      <span class="cat-emoji">🍺</span>
+      <span class="cat-name">Cervezas</span>
+      <span class="cat-count">Zähringer · Apostel · Eichbaum</span>
+    </a>
+    <a href="#" onclick="openModal(); return false;" class="cat-card">
+      <span class="cat-emoji">🧀</span>
+      <span class="cat-name">Comestibles</span>
+      <span class="cat-count">Kühne · Viander · Quickbury</span>
+    </a>
+  </div>
+
+  <!-- BRANDS -->
+
+  <div class="brands-section">
+    <div class="section-title">Marcas Representadas</div>
+    <div class="brands-scroll">
+      <div class="brand-chip">Casa Lunardi</div>
+      <div class="brand-chip">Castelforte</div>
+      <div class="brand-chip">Ceccato</div>
+      <div class="brand-chip">Riondo</div>
+      <div class="brand-chip">Casa Burti</div>
+      <div class="brand-chip">Trentacoste</div>
+      <div class="brand-chip">Zähringer</div>
+      <div class="brand-chip">Apostel</div>
+      <div class="brand-chip">Eichbaum</div>
+      <div class="brand-chip">Kühne</div>
+      <div class="brand-chip">Viander</div>
+      <div class="brand-chip">Quickbury</div>
+      <div class="brand-chip">Arroyabe</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+
+  <div class="contact-bar">
+    <p>Pedidos y consultas</p>
+    <a href="tel:+18296764242">+1 (829) 676-4242</a>
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+    <p>
+      @DISTRIUVA.DO <span class="gold-dot">·</span> República Dominicana<br>
+      Importación <span class="gold-dot">·</span> Representación <span class="gold-dot">·</span> Distribución<br>
+      <span style="opacity:0.4">© 2025 DISTRIUVA, S.R.L.</span>
+    </p>
+  </div>
+
+</div>
+
+<!-- MODAL: Catálogo -->
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title">Catálogo de Productos</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+```
+<div class="modal-cats">
+  <div class="modal-cat-btn" onclick="waCategory('vinos italianos')">
+    <span class="mc-emoji">🍷</span>
+    <span class="mc-name">Vinos Italianos</span>
+  </div>
+  <div class="modal-cat-btn" onclick="waCategory('espumosos y prosecco')">
+    <span class="mc-emoji">🥂</span>
+    <span class="mc-name">Espumosos</span>
+  </div>
+  <div class="modal-cat-btn" onclick="waCategory('cervezas alemanas')">
+    <span class="mc-emoji">🍺</span>
+    <span class="mc-name">Cervezas Premium</span>
+  </div>
+  <div class="modal-cat-btn" onclick="waCategory('comestibles gourmet')">
+    <span class="mc-emoji">🧀</span>
+    <span class="mc-name">Comestibles</span>
+  </div>
+</div>
+
+<a href="Catalogo_DUDP.pdf" target="_blank" class="modal-pdf-btn">
+  📄 &nbsp; Descargar Catálogo Completo PDF
+</a>
+```
+
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  function waCategory(cat) {
+    const msg = encodeURIComponent(`Hola DISTRIUVA, me interesa conocer su catálogo de ${cat} 🍷`);
+    window.open(`https://wa.me/18296764242?text=${msg}`, '_blank');
+    closeModal();
+  }
+</script>
+
+</body>
+</html>
